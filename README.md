@@ -17,18 +17,5 @@ A arquitetura do projeto foi construída com foco em escalabilidade e performanc
 * **Tailwind CSS:** Framework utilitário para uma estilização ágil e totalmente responsiva;
 * **PNPM:** Gestor de pacotes utilizado para otimização das dependências.
 
-## 🚀 Como executar o projeto localmente
-
-1. Clone este repositório:
-`git clone https://github.com/SEU_USUARIO/OPEN-FINANCE-APP-MAIN.git`
-
-2. Aceda ao diretório do projeto e instale as dependências (recomendado utilizar o pnpm):
-`pnpm install`  
-*(ou `npm install`, caso prefira)*
-
-3. Inicie o servidor de desenvolvimento:
-`pnpm dev`  
-*(ou `npm run dev`)*
-
 ---
 *Projeto desenvolvido durante o programa de residência tecnológica focado em IA e Ciência de Dados aplicada ao contexto bancário.*
