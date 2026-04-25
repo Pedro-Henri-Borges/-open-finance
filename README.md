@@ -1,119 +1,34 @@
-# Open Finance Dashboard - Frontend
+# Open Finance App - Dashboard Analítico (BBTS)
 
-Dashboard interativo para análise de dados de clientes e predição de adesão ao Open Finance usando Machine Learning.
+Este repositório contém a aplicação frontend desenvolvida durante a Residência Tecnológica Porto Digital & BBTS (Banco do Brasil). O projeto foca-se na criação de dashboards web dinâmicos para a visualização de dados de Inteligência Artificial e análise da propensão de adesão dos clientes ao Open Finance.
 
-## 🚀 Funcionalidades
+## 💻 A Minha Atuação: Frontend e Visualização de Dados
+Integrado numa equipa multidisciplinar de 8 estudantes, assumi a responsabilidade pelo **Desenvolvimento Frontend**. O meu principal desafio foi conectar algoritmos complexos de Machine Learning a interfaces de utilizador (UI) intuitivas, facilitando a tomada de decisão por parte das áreas de negócio do banco.
 
-### 1. **Dashboard Principal**
+As minhas principais responsabilidades incluíram:
+* Desenvolvimento de ecrãs interativos para a visualização dos resultados gerados pelos modelos preditivos;
+* Transformação de requisitos complexos de negócio e IA em dashboards de fácil interpretação;
+* Garantia de tipagem rigorosa e performance na renderização dos dados do lado do cliente.
 
-- Visualização de estatísticas gerais de clientes
-- Gráficos de distribuição por estado, faixa etária e renda
-- Análise de adesão ao Open Finance
+## 🛠️ Stack Tecnológica
+A arquitetura do projeto foi construída com foco em escalabilidade e performance, utilizando o ecossistema moderno de desenvolvimento web:
+* **Vite:** Ferramenta de *build* e servidor de desenvolvimento otimizado;
+* **TypeScript:** Adição de tipagem estática para maior segurança e previsibilidade do código;
+* **Tailwind CSS:** Framework utilitário para uma estilização ágil e totalmente responsiva;
+* **PNPM:** Gestor de pacotes utilizado para otimização das dependências.
 
-### 2. **Predição de Adesão (ML)**
+## 🚀 Como executar o projeto localmente
 
-- Formulário interativo para entrada de dados do cliente
-- Predição em tempo real usando API backend (PySpark + Random Forest)
-- Visualização de probabilidades de adesão
-- Ranking das features mais importantes
-- Monitoramento do status da API em tempo real
+1. Clone este repositório:
+`git clone https://github.com/SEU_USUARIO/OPEN-FINANCE-APP-MAIN.git`
 
-## 📋 Pré-requisitos
+2. Aceda ao diretório do projeto e instale as dependências (recomendado utilizar o pnpm):
+`pnpm install`  
+*(ou `npm install`, caso prefira)*
 
-- Node.js 18+ ou pnpm
-- Backend rodando em `http://localhost:8000` (veja `../opf-api`)
+3. Inicie o servidor de desenvolvimento:
+`pnpm dev`  
+*(ou `npm run dev`)*
 
-## 🛠️ Instalação
-
-```bash
-pnpm install
-```
-
-## ⚙️ Configuração
-
-Crie o arquivo `.env` para desenvolvimento local (NÃO commite este arquivo):
-
-```env
-# URL do backend em desenvolvimento
-VITE_API_URL=http://localhost:8000
-```
-
-repositorio da API:
-
-- https://github.com/EdSillva/opf-api
-
-Nota sobre produção:
-
-- O Vite substitui `import.meta.env.VITE_API_URL` em tempo de _build_. Para definir a URL da API em produção, configure a variável `VITE_API_URL` no seu provedor de build (Netlify, Vercel, GitHub Actions, etc.) ou use um arquivo de configuração em runtime (veja abaixo).
-
-Runtime config (trocar URL sem rebuild):
-
-1. No servidor, coloque um arquivo `config.json` em `public/` gerado no deploy com o conteúdo:
-
-```json
-{
-  "VITE_API_URL": "https://api.sua-prod.com"
-}
-```
-
-2. Em `src/main.ts` carregue esse arquivo antes de montar a app e exponha em `window.__APP_CONFIG__`.
-
-3. No código use:
-
-```ts
-const apiUrl =
-  (window as any).__APP_CONFIG__?.VITE_API_URL || import.meta.env.VITE_API_URL
-```
-
-Essa abordagem permite alterar a URL da API no servidor sem rebuildar o bundle.
-
-## 🚀 Executar
-
-```bash
-# Desenvolvimento
-pnpm dev
-
-# Build
-pnpm build
-
-# Preview
-pnpm preview
-```
-
-A aplicação estará disponível em `http://localhost:5173`
-
-## 🔗 Integração com Backend
-
-### Endpoint de Predição
-
-```typescript
-POST http://localhost:8000/predict/
-
-Body: {
-  "Faixa_etaria": "25-34",
-  "Estado": "SP",
-  "Sexo": "M",
-  // ... demais campos
-}
-
-Response: {
-  "prediction": 1,
-  "probability": [0.23, 0.77],
-  "label": "Vai aderir ao Open Finance",
-  "global_feature_importances": {...}
-}
-```
-
-## 🧪 Fluxo de Uso
-
-1. Inicie o backend: `cd ../opf-api && python run.py`
-2. Inicie o frontend: `pnpm dev`
-3. Acesse: `http://localhost:5173/prediction`
-4. Preencha o formulário e clique em "Fazer Predição"
-
-## 🎨 Tecnologias
-
-- Vue 3 + TypeScript
-- Vite
-- Vue Router + Pinia
-- TailwindCSS + DaisyUI
+---
+*Projeto desenvolvido durante o programa de residência tecnológica focado em IA e Ciência de Dados aplicada ao contexto bancário.*
